@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0709">
+  <title>Köprü İzin 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🏖️ Köprü İzin 2027</h1>
+    <p>Bayramla hafta sonunun arasına doğru izni koyunca tatil uzuyor. Kaç gün iznin olduğunu söyle, 2027'de en çok tatil çıkaran günleri bulsun.</p>
+  </header>
+  <main>
+    <section class="sol">
+      <div class="kart" id="takvimKart">
+        <h2>2027 takvimi</h2>
+        <div class="anahtar"><span><i style="background:#1f4a2c"></i>tatilin</span><span><i style="background:var(--gold)"></i>izin al</span><span><i style="background:var(--red)"></i>resmî tatil</span><span><i style="background:linear-gradient(90deg,var(--border) 50%,var(--red) 50%)"></i>yarım gün tatil</span><span><i style="background:#2c5f8f"></i>işyeri kapalı</span></div>
+        <div class="aylar" id="aylar"></div>
+        <p class="not">Bir iş gününe dokundukça sırayla değişir: <b>kesin izin</b> → <b>çalışmam şart</b> → <b>işyeri kapalı</b> → normal. Ayın adına dokunursan o ayı ★ sevdiğin ay yaparsın; aynı uzunlukta iki seçenek varsa sevdiğin ay kazanır.</p>
+        <div class="dugmeler" style="margin-top:12px"><button class="ikinci" id="temizle">İşaretleri temizle</button></div>
+      </div>
+    </section>
+    <section class="sag">
+      <div class="kart" id="ayarKart">
+        <h2>İznin</h2>
+        <label><span>Yıllık iznin: <b id="izinY"></b></span><input id="izin" type="range" min="0" max="30" step="0.5"></label>
+        <label><span>Bir tatil en az: <b id="enAzY"></b></span><input id="enAz" type="range" min="3" max="23" step="1"></label>
+        <label><span>İzinli tatil sayısı en çok: <b id="enCokY"></b></span><input id="enCok" type="range" min="1" max="8" step="1"></label>
+        <p class="alan">Çalıştığın günler</p>
+        <div class="gunSec" id="gunSec"></div>
+        <label style="margin:0">Arefe ve 28 Ekim sabahı izin<select id="yarim"><option value="1">yarım gün düşer</option><option value="2">tam gün düşer</option><option value="0">düşmez, zaten tatiliz</option></select></label>
+      </div>
+      <div class="kart vurgu" id="planKart">
+        <h2>Planın</h2>
+        <div class="buyuk" aria-live="polite"><strong id="toplam"></strong><span id="toplamNot"></span></div>
+        <ul class="plan" id="plan"></ul>
+        <div class="dugmeler"><button id="indir">📅 Takvimime ekle</button><button id="kopyala" class="ikinci">Yazı olarak kopyala</button></div>
+        <p class="not" id="durum" aria-live="polite"></p>
+      </div>
+      <div class="kart" id="tekKart">
+        <h2>Kaç izinle en uzun tek tatil?</h2>
+        <table class="tek"><thead><tr><th>İzin</th><th>En uzun tatil</th><th>Tarih</th></tr></thead><tbody id="tek"></tbody></table>
+        <p class="not">Bayram tarihleri Diyanet'in 2027 takviminden. Hükümet bayramı uzatırsa o günleri takvimde "işyeri kapalı" yap. Bazı işyerleri cumartesiyi de izinden sayar; sözleşmene bak.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

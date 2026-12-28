@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0709">
+  <title>Köprü İzin 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --green: #5fcf7a; --soft: #c9b9a0; --kirmizi-yazi: #ff8f86;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; max-width: 1240px; margin: 0 auto; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 820px; line-height: 1.4; }
+main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 18px; padding: 14px 28px 28px; align-items: start; max-width: 1240px; margin: 0 auto; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart.vurgu { border-color: var(--gold); }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.baslik { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.baslik h2 { margin: 0; }
+.rozet { border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: var(--border); color: var(--soft); }
+.rozet b { color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; line-height: 1.45; }
+.not.ilk { margin: 0 0 12px; }
+.not b { color: var(--cream); }
+.uyari { color: var(--kirmizi-yazi); font-size: 13px; margin: 0 0 10px; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--gold); color: var(--ink); }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+input { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 100%; min-width: 0; font-size: 18px; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); margin-bottom: 12px; }
+input { font-size: 16px; }
+input[type=range] { padding: 0; accent-color: var(--gold); border: 0; background: none; }
+select { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 9px; }
+select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+label b { color: var(--cream); }
+.kutular { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.kutular.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; min-width: 0; }
+.kutular b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kutular span { font-size: 12px; color: var(--soft); }
+.buyuk { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 12px; }
+.buyuk strong { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.buyuk span { color: var(--soft); font-size: 14px; }
+.hazir { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hazir button { padding: 7px 12px; font-size: 14px; }
+.hazir button[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.sec { display: flex; align-items: center; gap: 9px; margin: 2px 0 10px; color: var(--cream); cursor: pointer; }
+.sec input { width: 18px; height: 18px; flex: none; accent-color: var(--gold); }
+label select { width: 100%; }
+.aylar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; }
+.ay h3 { margin: 0 0 6px; font-size: 14px; }
+.ay h3 button { background: none; color: var(--cream); padding: 2px 0; font-size: 14px; border-radius: 6px; }
+.ay h3 button[aria-pressed=true] { color: var(--gold); }
+.izgara { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 3px; }
+.izgara span { text-align: center; font-size: 10px; color: var(--soft); padding-bottom: 2px; }
+.g { padding: 0; border-radius: 6px; background: none; color: var(--cream); font-size: 12px; font-weight: 400; height: 27px; border: 0; cursor: default; font-variant-numeric: tabular-nums; }
+button.g { cursor: pointer; } div.g { display: grid; place-items: center; }
+.g.bos { color: #8f8078; }
+.g.ic { background: #1f4a2c; border-radius: 0; color: var(--cream); } .g.bas { border-radius: 8px 0 0 8px; } .g.son { border-radius: 0 8px 8px 0; } .g.bas.son { border-radius: 8px; }
+.g.tatil { background: var(--red); color: #fff; font-weight: 600; }
+.g.yari { background: linear-gradient(90deg, transparent 50%, var(--red) 50%); font-weight: 600; } .g.yari.ic { background: linear-gradient(90deg, #1f4a2c 50%, var(--red) 50%); } .g.yari.yariIzin { background: linear-gradient(90deg, var(--gold) 50%, var(--red) 50%); color: var(--ink); }
+.g.harca, .g.kesin { background: var(--gold); color: var(--ink); font-weight: 600; } .g.kesin { box-shadow: inset 0 0 0 2px #fff; }
+.g.yok { color: var(--kirmizi-yazi); text-decoration: line-through; background: #2c1418; }
+.g.kapali { background: #2c5f8f; color: #fff; font-weight: 600; }
+.anahtar { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--soft); margin-bottom: 14px; }
+.anahtar i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.gunSec { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.gunSec button { background: var(--ink); color: var(--soft); border: 1px solid var(--border); padding: 7px 0; width: 46px; font-size: 14px; }
+.gunSec button[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.alan { font-size: 14px; color: var(--soft); margin: 0 0 6px; }
+.plan { list-style: none; margin: 0 0 12px; padding: 0; } .plan li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); align-items: center; }
+.plan strong { font-size: 26px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; } .plan strong small { display: block; font-size: 12px; font-weight: 400; color: var(--soft); margin-top: 3px; }
+.plan b { font-weight: 600; } .plan span { display: block; color: var(--soft); font-size: 13px; line-height: 1.4; margin-top: 3px; } .plan li.bedava strong { color: var(--soft); }
+.tek { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; } .tek th { text-align: left; color: var(--soft); font-weight: 400; font-size: 13px; padding: 4px 6px; } .tek td { padding: 5px 6px; border-top: 1px solid var(--border); }
+.tek td:nth-child(2) { width: 42%; } .tek i { display: inline-block; height: 9px; border-radius: 4px; background: var(--green); margin-right: 8px; }
+
+@media (max-width: 900px) {
+  main { display: flex; flex-direction: column; align-items: stretch; padding: 12px 16px 24px; }
+  header { padding: 18px 16px 4px; }
+  .sol, .sag { display: contents; }
+  #ayarKart { order: 1; } #planKart { order: 2; } #takvimKart { order: 3; } #tekKart { order: 4; }
+}
+@media (max-width: 640px) { .aylar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } }
+@media (max-width: 560px) { h1 { font-size: 26px; } .kart { padding: 14px 12px; } .ikili { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 430px) { .aylar { grid-template-columns: minmax(0, 1fr); } .g { height: 36px; font-size: 14px; } .izgara span { font-size: 12px; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🏖️ Köprü İzin 2027</h1>
+    <p>Bayramla hafta sonunun arasına doğru izni koyunca tatil uzuyor. Kaç gün iznin olduğunu söyle, 2027'de en çok tatil çıkaran günleri bulsun.</p>
+  </header>
+  <main>
+    <section class="sol">
+      <div class="kart" id="takvimKart">
+        <h2>2027 takvimi</h2>
+        <div class="anahtar"><span><i style="background:#1f4a2c"></i>tatilin</span><span><i style="background:var(--gold)"></i>izin al</span><span><i style="background:var(--red)"></i>resmî tatil</span><span><i style="background:linear-gradient(90deg,var(--border) 50%,var(--red) 50%)"></i>yarım gün tatil</span><span><i style="background:#2c5f8f"></i>işyeri kapalı</span></div>
+        <div class="aylar" id="aylar"></div>
+        <p class="not">Bir iş gününe dokundukça sırayla değişir: <b>kesin izin</b> → <b>çalışmam şart</b> → <b>işyeri kapalı</b> → normal. Ayın adına dokunursan o ayı ★ sevdiğin ay yaparsın; aynı uzunlukta iki seçenek varsa sevdiğin ay kazanır.</p>
+        <div class="dugmeler" style="margin-top:12px"><button class="ikinci" id="temizle">İşaretleri temizle</button></div>
+      </div>
+    </section>
+    <section class="sag">
+      <div class="kart" id="ayarKart">
+        <h2>İznin</h2>
+        <label><span>Yıllık iznin: <b id="izinY"></b></span><input id="izin" type="range" min="0" max="30" step="0.5"></label>
+        <label><span>Bir tatil en az: <b id="enAzY"></b></span><input id="enAz" type="range" min="3" max="23" step="1"></label>
+        <label><span>İzinli tatil sayısı en çok: <b id="enCokY"></b></span><input id="enCok" type="range" min="1" max="8" step="1"></label>
+        <p class="alan">Çalıştığın günler</p>
+        <div class="gunSec" id="gunSec"></div>
+        <label style="margin:0">Arefe ve 28 Ekim sabahı izin<select id="yarim"><option value="1">yarım gün düşer</option><option value="2">tam gün düşer</option><option value="0">düşmez, zaten tatiliz</option></select></label>
+      </div>
+      <div class="kart vurgu" id="planKart">
+        <h2>Planın</h2>
+        <div class="buyuk" aria-live="polite"><strong id="toplam"></strong><span id="toplamNot"></span></div>
+        <ul class="plan" id="plan"></ul>
+        <div class="dugmeler"><button id="indir">📅 Takvimime ekle</button><button id="kopyala" class="ikinci">Yazı olarak kopyala</button></div>
+        <p class="not" id="durum" aria-live="polite"></p>
+      </div>
+      <div class="kart" id="tekKart">
+        <h2>Kaç izinle en uzun tek tatil?</h2>
+        <table class="tek"><thead><tr><th>İzin</th><th>En uzun tatil</th><th>Tarih</th></tr></thead><tbody id="tek"></tbody></table>
+        <p class="not">Bayram tarihleri Diyanet'in 2027 takviminden. Hükümet bayramı uzatırsa o günleri takvimde "işyeri kapalı" yap. Bazı işyerleri cumartesiyi de izinden sayar; sözleşmene bak.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+// ---- core.mjs ----
+// 2027 izin planı: resmî tatil, hafta sonu ve izin günlerinden en çok tatili çıkarır. İzin bedelleri yarım gün birimiyle tutulur (2 = tam gün).
+const YIL = 2027, GUN = 86400000, ILK = Date.UTC(YIL, 0, 1), ADET = 367; // 1 Ocak 2027 – 2 Ocak 2028 (yılbaşı hafta sonu bitsin diye)
+// 2429 sayılı kanundaki tatiller; bayram günleri Diyanet'in 2027 takviminden. true: öğleden sonra tatil
+const TATILLER = {
+  '2027-01-01': ['Yılbaşı'], '2027-03-08': ['Ramazan Bayramı arefesi', true], '2027-03-09': ['Ramazan Bayramı'], '2027-03-10': ['Ramazan Bayramı'], '2027-03-11': ['Ramazan Bayramı'],
+  '2027-04-23': ['Ulusal Egemenlik ve Çocuk Bayramı'], '2027-05-01': ['Emek ve Dayanışma Günü'], '2027-05-15': ['Kurban Bayramı arefesi', true], '2027-05-16': ['Kurban Bayramı'], '2027-05-17': ['Kurban Bayramı'], '2027-05-18': ['Kurban Bayramı'], '2027-05-19': ['Kurban Bayramı, Gençlik ve Spor Bayramı'],
+  '2027-07-15': ['Demokrasi ve Millî Birlik Günü'], '2027-08-30': ['Zafer Bayramı'], '2027-10-28': ['Cumhuriyet Bayramı (öğleden sonra)', true], '2027-10-29': ['Cumhuriyet Bayramı'], '2028-01-01': ['Yılbaşı'],
+};
+const iso = i => new Date(ILK + i * GUN).toISOString().slice(0, 10);
+
+// calisma: pazartesiden pazara 7 doğru/yanlış; yarim: yarım tatil gününün izin bedeli (0, 1, 2); isaret: {tarih: 'izin' | 'yok' | 'kapali'}
+function gunler({ calisma = [1, 1, 1, 1, 1, 0, 0], yarim = 1, isaret = {} } = {}) {
+  return Array.from({ length: ADET }, (_, i) => {
+    const t = ILK + i * GUN, ad = iso(i), hafta = (new Date(t).getUTCDay() + 6) % 7, [tatil = null, yari = false] = TATILLER[ad] || [];
+    const ham = !calisma[hafta] ? 0 : tatil ? (yari ? yarim : 0) : 2, im = ham ? isaret[ad] || '' : '';
+    return { i, t, iso: ad, hafta, ay: new Date(t).getUTCMonth() + (t >= Date.UTC(YIL + 1, 0, 1) ? 12 : 0), tatil, yari, ham, im, bedel: im === 'yok' ? Infinity : im ? 0 : ham };
+  });
+}
+const kesinIzin = g => g.reduce((s, x) => s + (x.im === 'izin' ? x.ham : 0), 0);
+
+// i gününde başlayıp butce'yi aşmayan bütün tatiller. Bir tatilin iki yanında da çalışılan gün vardır; hafta sonu yarıda kesilmez
+function adaylar(g, i, butce, enAz) {
+  if (i > 0 && g[i - 1].bedel === 0) return [];
+  const l = []; let c = 0;
+  for (let j = i; j < g.length; j++) {
+    c += g[j].bedel; if (c > butce) break;
+    if ((j === g.length - 1 || g[j + 1].bedel > 0) && j - i + 1 >= enAz) l.push({ i, j, gun: j - i + 1, izin: c });
+  }
+  return l;
+}
+
+// En çok "enCok" izinli tatille, her biri en az "enAz" gün olacak biçimde toplam tatil gününü en çoğa çıkarır.
+// Eşitlikte daha az izin harcayanı, sonra "aylar"daki ayları seçer. İzinsiz uzun hafta sonları sayıya katılmaz ama toplama eklenir.
+function planla(g, { izin, enAz = 9, enCok = 4, aylar = new Set() }) {
+  const kesin = kesinIzin(g), B = izin - kesin;
+  if (B < 0) return { tatiller: [], izin: kesin, toplam: 0, asildi: true };
+  const n = g.length, C = B + 1, K = enCok + 1, yer = (p, k, c) => (p * K + k) * C + c, sev = [0];
+  for (const x of g) sev.push(sev.at(-1) + (aylar.has(x.ay) ? 1 : 0));
+  const en = new Float64Array((n + 2) * K * C), sec = new Array((n + 2) * K * C);
+  for (let p = n - 1; p >= 0; p--) {
+    const l = adaylar(g, p, B, enAz);
+    for (let k = 0; k < K; k++) for (let c = 0; c < C; c++) {
+      const o = yer(p, k, c); en[o] = en[yer(p + 1, k, c)];
+      for (const a of l) {
+        const k2 = a.izin ? k - 1 : k; if (a.izin > c || k2 < 0) continue;
+        const v = a.gun * 1e6 - a.izin * 1e3 + sev[a.j + 1] - sev[a.i] + en[yer(Math.min(n, a.j + 2), k2, c - a.izin)];
+        if (v > en[o]) { en[o] = v; sec[o] = a; }
+      }
+    }
+  }
+  const tatiller = []; let p = 0, k = enCok, c = B;
+  while (p < n) { const a = sec[yer(p, k, c)]; if (!a) { p++; continue; } tatiller.push(a); p = a.j + 2; if (a.izin) k--; c -= a.izin; }
+  return { tatiller, izin: kesin + tatiller.reduce((s, a) => s + a.izin, 0), toplam: tatiller.reduce((s, a) => s + a.gun, 0), asildi: false };
+}
+
+// 1…enCok gün izinle yılın en uzun tek tatili
+function enUzunlar(g, enCok) {
+  const l = g.flatMap(x => adaylar(g, x.i, enCok * 2, 1));
+  return Array.from({ length: enCok }, (_, x) => l.filter(a => a.izin <= (x + 1) * 2).reduce((m, a) => (!m || a.gun > m.gun || (a.gun === m.gun && a.izin < m.izin) ? a : m), null));
+}
+
+// Takvim dosyası (iCalendar): her tatil tam günlük tek etkinlik; bitiş günü standartta dahil değildir
+function takvim(g, tatiller, ad, damga) {
+  const d = i => iso(i).replaceAll('-', '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kopru Izin//TR', 'CALSCALE:GREGORIAN', ...tatiller.flatMap(a => ['BEGIN:VEVENT', `UID:kopru-izin-${d(a.i)}-${a.gun}@localhost`, `DTSTAMP:${damga}`, `DTSTART;VALUE=DATE:${d(a.i)}`, `DTEND;VALUE=DATE:${d(a.j + 1)}`, `SUMMARY:${ad(a)}`, 'TRANSP:OPAQUE', 'END:VEVENT']), 'END:VCALENDAR', ''].join('\r\n');
+}
+
+// ---- app.mjs ----
+
+const $ = id => document.getElementById(id);
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], HAFTA = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+const SIRA = { '': 'izin', izin: 'yok', yok: 'kapali', kapali: '' }, IM = { izin: 'kesin izin', yok: 'çalışman şart', kapali: 'işyeri kapalı' };
+const say = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 }), gunYaz = c => `${say(c / 2)} gün`;
+const VARSAYILAN = { izin: 14, enAz: 9, enCok: 4, yarim: 1, calisma: [1, 1, 1, 1, 1, 0, 0], isaret: {}, aylar: [6, 7] };
+
+// ---------- Saklama: yalnız bu tarayıcıda ----------
+const AD = 'kopru-izin-2027';
+function oku() {
+  const a = structuredClone(VARSAYILAN);
+  try {
+    const k = JSON.parse(localStorage.getItem(AD)); if (!k || typeof k !== 'object') return a;
+    const sayi = (v, en, cok, adim) => typeof v === 'number' && v >= en && v <= cok && v % adim === 0;
+    if (sayi(k.izin, 0, 30, 0.5)) a.izin = k.izin; if (sayi(k.enAz, 3, 23, 1)) a.enAz = k.enAz; if (sayi(k.enCok, 1, 8, 1)) a.enCok = k.enCok; if (sayi(k.yarim, 0, 2, 1)) a.yarim = k.yarim;
+    if (Array.isArray(k.calisma) && k.calisma.length === 7 && k.calisma.some(Boolean)) a.calisma = k.calisma.map(x => (x ? 1 : 0));
+    if (Array.isArray(k.aylar)) a.aylar = k.aylar.filter(x => sayi(x, 0, 11, 1));
+    for (const [d, v] of Object.entries(k.isaret || {})) if (/^2027-\d\d-\d\d$/.test(d) && Object.hasOwn(IM, v)) a.isaret[d] = v;
+  } catch { /* bozuk ya da kapalı kayıt */ }
+  return a;
+}
+const a = oku();
+let g, p;
+
+const tarih = d => `${new Date(d.t).getUTCDate()} ${AYLAR[d.ay % 12]}`;
+const aralik = x => `${tarih(g[x.i])} ${HAFTA[g[x.i].hafta]} – ${tarih(g[x.j])}${g[x.j].ay > 11 ? ' 2028' : ''} ${HAFTA[g[x.j].hafta]}`;
+const izinGunu = d => d.bedel > 0 || d.im === 'izin', izinTop = x => g.slice(x.i, x.j + 1).reduce((s, d) => s + (izinGunu(d) ? d.ham : 0), 0);
+// Bir tatilde izin alınacak günler: "8 Mart (yarım), 12 Mart" ya da "12–16 Temmuz"
+function izinler(x) {
+  const l = g.slice(x.i, x.j + 1).filter(izinGunu), par = [];
+  for (const d of l) { const s = par.at(-1), y = d.ham === 1; if (s && !y && !s.y && s.son.i + 1 === d.i && s.son.ay === d.ay) s.son = d; else par.push({ ilk: d, son: d, y }); }
+  return par.map(s => (s.ilk === s.son ? tarih(s.ilk) : `${new Date(s.ilk.t).getUTCDate()}–${tarih(s.son)}`) + (s.y ? ' (yarım gün)' : '')).join(', ');
+}
+const bayram = x => [...new Set(g.slice(x.i, x.j + 1).filter(d => d.tatil && !d.yari).flatMap(d => d.tatil.split(', ')))].join(', ');
+
+function yaz() {
+  g = gunler(a); p = planla(g, { izin: a.izin * 2, enAz: a.enAz, enCok: a.enCok, aylar: new Set(a.aylar) });
+  $('izinY').textContent = `${say(a.izin)} gün`; $('enAzY').textContent = `${a.enAz} gün`; $('enCokY').textContent = a.enCok;
+  const kesin = kesinIzin(g);
+  $('toplam').textContent = p.asildi ? 'İzin yetmiyor' : `${p.toplam} gün tatil`;
+  $('toplamNot').textContent = p.asildi ? `takvimde ${gunYaz(kesin)} kesin izin işaretledin, hakkın ${say(a.izin)} gün` : `${gunYaz(p.izin)} izinle` + (p.izin < a.izin * 2 ? ` · ${gunYaz(a.izin * 2 - p.izin)} izin artıyor` : '') + (kesin ? ` · ${gunYaz(kesin)} senin işaretlediğin` : '');
+  $('plan').innerHTML = p.tatiller.map(x => `<li${izinTop(x) ? '' : ' class="bedava"'}><strong>${x.gun}<small>gün</small></strong><div><b>${aralik(x)}</b><span>${izinTop(x) ? `İzin al: ${izinler(x)} · ${gunYaz(izinTop(x))}` : 'İzin gerekmiyor'}${bayram(x) ? `<br>${bayram(x)}` : ''}</span></div></li>`).join('') || (p.asildi ? '' : `<li><strong>0</strong><div><b>Bu izinle ${a.enAz} günlük tatil çıkmıyor.</b><span>"Bir tatil en az" süresini kısalt ya da izni artır.</span></div></li>`);
+  $('indir').disabled = $('kopyala').disabled = !p.tatiller.length; $('durum').textContent = '';
+  const tek = enUzunlar(g, 15), en = Math.max(...tek.map(x => x?.gun || 0));
+  $('tek').innerHTML = tek.map((x, n) => (x ? `<tr><td>${n + 1} gün</td><td><i style="width:${x.gun / en * 62}%"></i>${x.gun} gün</td><td>${tarih(g[x.i])} – ${tarih(g[x.j])}</td></tr>` : '')).join('');
+  takvimYaz();
+  for (const b of $('gunSec').children) b.setAttribute('aria-pressed', !!a.calisma[b.dataset.g]);
+  try { localStorage.setItem(AD, JSON.stringify(a)); } catch { /* saklama kapalı olabilir */ }
+}
+function takvimYaz() {
+  const odak = document.activeElement?.dataset?.d, odakAy = document.activeElement?.dataset?.ay, ic = new Map(); for (const x of p.tatiller) for (let i = x.i; i <= x.j; i++) ic.set(i, x);
+  $('aylar').innerHTML = AYLAR.map((ad, m) => {
+    const l = g.filter(d => d.ay === m), sev = a.aylar.includes(m);
+    return `<div class="ay"><h3><button data-ay="${m}" aria-pressed="${sev}">${ad}${sev ? ' ★' : ''}</button></h3><div class="izgara">${['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(h => `<span>${h}</span>`).join('')}${l.map((d, k) => {
+      const x = ic.get(d.i), s = ['g'];
+      if (x) { s.push('ic'); if (d.i === x.i) s.push('bas'); if (d.i === x.j) s.push('son'); } else if (!d.ham) s.push('bos');
+      if (d.im === 'izin') s.push('kesin'); else if (d.im) s.push(d.im); else if (d.tatil) s.push(...(d.yari ? ['yari', x && d.ham ? 'yariIzin' : ''] : ['tatil'])); else if (x && d.ham) s.push('harca');
+      const yazi = [tarih(d), HAFTA[d.hafta], d.tatil, IM[d.im], !d.im && x && d.ham ? 'izin al' : x ? 'tatildesin' : ''].filter(Boolean).join(', '), ek = k ? '' : ` style="grid-column-start:${d.hafta + 1}"`, gun = new Date(d.t).getUTCDate();
+      return d.ham ? `<button class="${s.join(' ')}" data-d="${d.iso}" title="${yazi}" aria-label="${yazi}"${ek}>${gun}</button>` : `<div class="${s.join(' ')}" title="${yazi}"${ek}>${gun}</div>`;
+    }).join('')}</div></div>`;
+  }).join('');
+  if (odak) document.querySelector(`[data-d="${odak}"]`)?.focus({ preventScroll: true }); else if (odakAy) document.querySelector(`[data-ay="${odakAy}"]`)?.focus({ preventScroll: true });
+}
+
+// ---------- Düğmeler ----------
+HAFTA.forEach((h, i) => { const b = document.createElement('button'); b.textContent = h; b.dataset.g = i; $('gunSec').append(b); });
+$('gunSec').addEventListener('click', e => { const i = e.target.dataset?.g; if (i === undefined) return; const y = a.calisma.map((x, k) => (k === +i ? 1 - x : x)); if (y.some(Boolean)) { a.calisma = y; yaz(); } });
+for (const id of ['izin', 'enAz', 'enCok', 'yarim']) { $(id).value = a[id]; $(id).addEventListener('input', () => { a[id] = +$(id).value; yaz(); }); }
+$('aylar').addEventListener('click', e => {
+  const { d, ay } = e.target.closest('button')?.dataset || {};
+  if (d) { const y = SIRA[a.isaret[d] || '']; if (y) a.isaret[d] = y; else delete a.isaret[d]; yaz(); }
+  else if (ay !== undefined) { a.aylar = a.aylar.includes(+ay) ? a.aylar.filter(x => x !== +ay) : [...a.aylar, +ay]; yaz(); }
+});
+$('temizle').addEventListener('click', () => { a.isaret = {}; yaz(); });
+$('indir').addEventListener('click', () => {
+  const damga = new Date().toISOString().replace(/[-:]|\.\d+/g, ''), u = URL.createObjectURL(new Blob([takvim(g, p.tatiller, x => `Tatil (${x.gun} gün)`, damga)], { type: 'text/calendar' }));
+  const l = document.createElement('a'); l.href = u; l.download = 'izin-plani-2027.ics'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  $('durum').textContent = 'izin-plani-2027.ics indi. Açınca tatiller takvimine eklenir.';
+});
+$('kopyala').addEventListener('click', async () => {
+  const y = [`2027 izin planım: ${gunYaz(p.izin)} izinle ${p.toplam} gün tatil`, ...p.tatiller.map(x => `• ${aralik(x)}: ${x.gun} gün${izinTop(x) ? ` (izin: ${izinler(x)})` : ''}`)].join('\n');
+  try { await navigator.clipboard.writeText(y); $('durum').textContent = 'Kopyalandı.'; } catch { $('durum').textContent = 'Tarayıcı kopyalamaya izin vermedi.'; }
+});
+yaz();
+</script>
+</body>
+</html>
